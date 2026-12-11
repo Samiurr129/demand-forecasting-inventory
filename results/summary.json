@@ -1,0 +1,132 @@
+{
+  "data_start": "2010-12-01",
+  "data_end": "2011-12-09",
+  "days": 374,
+  "train_days": 318,
+  "test_days": 56,
+  "test_start": "2011-10-15",
+  "train_mean_units": 12928.638364779874,
+  "train_std_units": 9381.932288952295,
+  "test_mean_units": 23604.625,
+  "best_model": "Holt-Winters",
+  "sigma_error_units": 8852.361939522085,
+  "holt_winters_params": [
+    0.3,
+    0.01,
+    0.3
+  ],
+  "assumptions": {
+    "lead_time": 7,
+    "service_level": 0.95,
+    "holding_cost": 0.005,
+    "stockout_cost": 1.0,
+    "order_cost": 750.0
+  },
+  "reorder_point_fixed": 131329.45237416748,
+  "safety_stock_fixed": 40828.983820708374,
+  "safety_stock_forecast": 38524.36057648887,
+  "order_qty": 90500.46855345911,
+  "scores": {
+    "Naive (lag 1)": {
+      "mae": 12725.642857142857,
+      "rmse": 15651.482249523298,
+      "smape_pct": 82.6773703963052,
+      "mape_pct_nonzero": 45.0452558500517,
+      "mape_n": 48,
+      "bias": -92.42857142857143,
+      "n": 56
+    },
+    "Seasonal naive (lag 7)": {
+      "mae": 5787.714285714285,
+      "rmse": 7919.334295164678,
+      "smape_pct": 21.97110044031783,
+      "mape_pct_nonzero": 25.8869543106321,
+      "mape_n": 48,
+      "bias": 1081.392857142857,
+      "n": 56
+    },
+    "Moving average (7d)": {
+      "mae": 10195.54336734694,
+      "rmse": 12677.025680118652,
+      "smape_pct": 56.39883084205341,
+      "mape_pct_nonzero": 33.976719084737425,
+      "mape_n": 48,
+      "bias": 651.5943877551024,
+      "n": 56
+    },
+    "Moving average (28d)": {
+      "mae": 10349.21875,
+      "rmse": 12739.033532252217,
+      "smape_pct": 57.00236423143142,
+      "mape_pct_nonzero": 34.78402557886315,
+      "mape_n": 48,
+      "bias": 1036.5988520408162,
+      "n": 56
+    },
+    "Holt-Winters": {
+      "mae": 5518.289912367145,
+      "rmse": 7121.956102111329,
+      "smape_pct": 41.60032327289279,
+      "mape_pct_nonzero": 25.29726422676198,
+      "mape_n": 48,
+      "bias": 231.94998144551028,
+      "n": 56
+    },
+    "Ridge (lag features)": {
+      "mae": 6333.584344053471,
+      "rmse": 8130.366449547515,
+      "smape_pct": 49.751591423625506,
+      "mape_pct_nonzero": 23.244147615502342,
+      "mape_n": 48,
+      "bias": 2760.575605064197,
+      "n": 56
+    },
+    "Gradient boosting": {
+      "mae": 7102.835354740741,
+      "rmse": 9185.569484980373,
+      "smape_pct": 54.63445769322275,
+      "mape_pct_nonzero": 31.496964566523182,
+      "mape_n": 48,
+      "bias": 5491.6142694791115,
+      "n": 56
+    }
+  },
+  "policies": {
+    "Fixed reorder point": {
+      "policy": "Fixed reorder point",
+      "total_cost_gbp": 169183.82632716652,
+      "holding_cost_gbp": 13228.432789384246,
+      "stockout_cost_gbp": 146955.39353778228,
+      "ordering_cost_gbp": 9000.0,
+      "orders": 12,
+      "lost_units": 146955.39353778228,
+      "fill_rate_pct": 88.88267254391108,
+      "avg_inventory_units": 47244.40281922943,
+      "stockout_days": 9
+    },
+    "Trailing 28-day average": {
+      "policy": "Trailing 28-day average",
+      "total_cost_gbp": 36835.7916566428,
+      "holding_cost_gbp": 23093.523905024016,
+      "stockout_cost_gbp": 2492.267751618783,
+      "ordering_cost_gbp": 11250.0,
+      "orders": 15,
+      "lost_units": 2492.267751618783,
+      "fill_rate_pct": 99.81145736787215,
+      "avg_inventory_units": 82476.87108937149,
+      "stockout_days": 1
+    },
+    "Forecast-driven": {
+      "policy": "Forecast-driven",
+      "total_cost_gbp": 36451.8097983044,
+      "holding_cost_gbp": 24162.353367440297,
+      "stockout_cost_gbp": 1039.4564308640984,
+      "ordering_cost_gbp": 11250.0,
+      "orders": 15,
+      "lost_units": 1039.4564308640984,
+      "fill_rate_pct": 99.92136404632687,
+      "avg_inventory_units": 86294.11916942964,
+      "stockout_days": 1
+    }
+  }
+}
